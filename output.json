@@ -1,0 +1,114 @@
+[
+  {
+    "domain": "postman.com",
+    "status": "ok",
+    "errors": [],
+    "sources": [
+      "https://www.postman.com/",
+      "https://www.postman.com/company/about-postman/",
+      "https://www.postman.com/company/press-media/",
+      "https://www.postman.com/company/contact-sales/",
+      "https://www.postman.com/company/careers/"
+    ],
+    "overview": "Postman helps teams build, test and share APIs. Its CLI lets coding agents run collections and verify API workflows inside an editor.",
+    "target_audience": "API developers, QA engineers and teams integrating coding agents",
+    "emails": [
+      "accommodations@postman.com",
+      "help@postman.com",
+      "info-jp@postman.com",
+      "info@postman.com"
+    ],
+    "leadership": [
+      {
+        "name": "Abhinav Asthana",
+        "role": "CEO/Co-Founder",
+        "linkedin_url": "https://www.linkedin.com/in/abhinavasthana"
+      },
+      {
+        "name": "Ankit Sobti",
+        "role": "Founder",
+        "linkedin_url": "https://www.linkedin.com/in/ankit-sobti"
+      },
+      {
+        "name": "Abhijit Kane",
+        "role": "Co-founder",
+        "linkedin_url": null
+      }
+    ],
+    "confidence": 0.95,
+    "usage": {
+      "model": "qwen3:0.6b",
+      "input_tokens": 1228,
+      "output_tokens": 284,
+      "api_cost_usd": 0
+    },
+    "reviewed_fields": [
+      "overview",
+      "target_audience",
+      "leadership",
+      "confidence"
+    ]
+  },
+  {
+    "domain": "supabase.com",
+    "status": "ok",
+    "errors": [],
+    "sources": [
+      "https://supabase.com/",
+      "https://supabase.com/company",
+      "https://supabase.com/contact-us",
+      "https://supabase.com/contact/sales",
+      "https://supabase.com/support"
+    ],
+    "overview": "Supabase gives each project a Postgres database. Teams can add authentication, storage, real-time updates and serverless functions as their applications grow.",
+    "target_audience": "Developers and product teams building Postgres-backed applications",
+    "emails": [
+      "abuse@supabase.com",
+      "help-events@supabase.com",
+      "legal@supabase.com",
+      "privacy@supabase.com",
+      "security@supabase.com"
+    ],
+    "leadership": [],
+    "confidence": 0.75,
+    "usage": {
+      "model": "qwen3:0.6b",
+      "input_tokens": 1259,
+      "output_tokens": 243,
+      "api_cost_usd": 0
+    },
+    "reviewed_fields": [
+      "overview",
+      "target_audience",
+      "leadership",
+      "confidence"
+    ]
+  },
+  {
+    "domain": "vapi.ai",
+    "status": "ok",
+    "errors": [],
+    "sources": [
+      "https://vapi.ai/",
+      "https://vapi.ai/pricing",
+      "https://vapi.ai/careers"
+    ],
+    "overview": "Vapi helps teams build, deploy and improve AI voice agents. These agents can handle support calls, qualify leads and schedule appointments.",
+    "target_audience": "Developers automating phone workflows for sales and customer support",
+    "emails": [],
+    "leadership": [],
+    "confidence": 0.55,
+    "usage": {
+      "model": "qwen3:0.6b",
+      "input_tokens": 617,
+      "output_tokens": 143,
+      "api_cost_usd": 0
+    },
+    "reviewed_fields": [
+      "overview",
+      "target_audience",
+      "leadership",
+      "confidence"
+    ]
+  }
+]
