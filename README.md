@@ -2,7 +2,7 @@
 
 Turn public company websites into structured leads using headless Chrome and Groq or Ollama.
 
-[Terminal walkthrough · 2 min 15 s](demo.mp4) · [Groq sample](output.json)
+[Narrated demo · 2 min 42 s](https://github.com/k-satyam215/leadlens-agent/raw/refs/heads/main/demo.mp4) · [Groq sample](output.json)
 
 ## Run locally
 
@@ -22,6 +22,7 @@ python -m unittest -v
 With a Groq key the default model is openai/gpt-oss-20b. Override with GROQ_MODEL. Provider failures trigger a local Ollama attempt. Optional settings in a local `.env` file are shown below.
 
 ```ini
+GROQ_MODEL=openai/gpt-oss-20b
 MODEL=qwen3:4b
 OLLAMA_URL=http://127.0.0.1:11434
 CHANNEL=chrome
@@ -48,4 +49,5 @@ Run `python report.py leads.json` and open leads.html in Chrome. With default pa
 
 ## Sample and limitations
 
-The current JSON is direct Groq output on cached evidence from 13 rendered pages. The original video documents the earlier Qwen prototype with reviewed samples. The small local model confused customer executives with founders. The contextual filter reduces this risk but can miss real founders. Confidence is a heuristic capped by page coverage, email, team and profile evidence. Empty fields indicate gaps in the selected pages. Use trusted public domains only.
+The current JSON is direct Groq output on cached evidence from 13 rendered pages. The narrated walkthrough shows VS Code Web, a replay of captured crawl logs, test results and the HTML report. The small local model confused customer executives with founders. The contextual filter reduces this risk but can miss real founders. Confidence is a heuristic capped by page coverage, email, team and profile evidence. Empty fields indicate gaps in the selected pages. Use trusted public domains only.
+
