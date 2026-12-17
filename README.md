@@ -1,12 +1,12 @@
 # LeadLens
 
-Turn public company websites into structured leads using headless Chrome and a local language model.
+Turn public company websites into structured leads using headless Chrome and Groq or Ollama.
 
-[Terminal walkthrough · 2 min 15 s](demo.mp4) · [Reviewed sample](output.json)
+[Terminal walkthrough · 2 min 15 s](demo.mp4) · [Groq sample](output.json)
 
 ## Run locally
 
-Use Python 3.11+, Google Chrome and Ollama. Start Ollama from the desktop app or run `ollama serve` in a separate terminal.
+Use Python 3.11+ and Chrome. Create a private .env with GROQ_API_KEY set to your own key. Groq receives selected public website text. For local-only inference omit the key, install Ollama, start it and run `ollama pull qwen3:4b`.
 
 ```sh
 python -m venv .venv
@@ -15,12 +15,11 @@ python -m venv .venv
 # macOS / Linux instead
 # source .venv/bin/activate
 python -m pip install -r requirements.txt
-ollama pull qwen3:4b
 python main.py postman.com supabase.com vapi.ai --out leads.json
 python -m unittest -v
 ```
 
-No API key is required. Optional settings in a local `.env` file are shown below.
+With a Groq key the default model is openai/gpt-oss-20b. Override with GROQ_MODEL. Provider failures trigger a local Ollama attempt. Optional settings in a local `.env` file are shown below.
 
 ```ini
 MODEL=qwen3:4b
@@ -40,11 +39,13 @@ python main.py --cache evidence --out leads.json
 Omitting domains selects the three sample companies. Use bare lowercase domains you trust. The first command refreshes evidence. The second reads saved pages when available and runs inference. Cache files have no expiry. Without --out, runs overwrite output.json.
 
 1. **crawl.py** prioritizes company, team and contact links on the root and www hosts. Each domain gets up to five unique pages and seven candidate URLs. Chrome executes JavaScript with a short settling window. Static HTTP is used if Chrome cannot launch. Slow components may be missed. Challenges and HTTP failures are recorded.
-2. **extract.py** preserves mailto links and public profiles before removing boilerplate. It sends bounded excerpts to Ollama with a Pydantic JSON schema. Company-domain addresses replace model guesses. Names require leadership context on a company page. Profile URLs must occur in collected links. These checks reduce errors but cannot prove identity.
-3. **main.py** checkpoints JSON after each company. Inspect status and errors for partial coverage or failed extraction. Usage reports local inference tokens. API charges are zero, excluding local compute.
+2. **extract.py** preserves mailto links and public profiles before removing boilerplate. It sends bounded excerpts to the configured provider with a Pydantic JSON schema. Company-domain addresses replace model guesses. Names require leadership context on a company page. Profile URLs must occur in collected links. These checks reduce errors but cannot prove identity.
+3. **main.py** checkpoints JSON after each company. Inspect status and errors for partial coverage or failed extraction. Usage reports local inference tokens. Groq cost is null because billing varies. Token counts cover the successful response.
+
+## View results in Chrome
+
+Run `python report.py leads.json` and open leads.html in Chrome. With default paths, run `python main.py` then `python report.py` and open output.html.
 
 ## Sample and limitations
 
-The sample comes from 13 rendered pages and a Qwen3 0.6B run. The video condenses captured terminal logs and shows the reviewed results. Fields listed in reviewed_fields were edited after source review. The small model copied cookie text and confused customer executives with company leadership. The sample corrects these issues and includes a third founder named on Postman's about page. The code adds a leadership filter after that run. Fresh inference will differ.
-
-Confidence is a heuristic. The model estimate is capped by page coverage (0.40 plus 0.05 per page up to four), company email (0.15), leadership (0.20) and a profile link (0.05). Reviewed scores reflect editorial judgment within those limits. Empty arrays mean no verified match in the selected evidence. Check sources before outreach. This CLI is intended for trusted local inputs, without external people search or challenge bypass.
+The current JSON is direct Groq output on cached evidence from 13 rendered pages. The original video documents the earlier Qwen prototype with reviewed samples. The small local model confused customer executives with founders. The contextual filter reduces this risk but can miss real founders. Confidence is a heuristic capped by page coverage, email, team and profile evidence. Empty fields indicate gaps in the selected pages. Use trusted public domains only.

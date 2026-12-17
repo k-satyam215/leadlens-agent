@@ -10,8 +10,8 @@
       "https://www.postman.com/company/contact-sales/",
       "https://www.postman.com/company/careers/"
     ],
-    "overview": "Postman helps teams build, test and share APIs. Its CLI lets coding agents run collections and verify API workflows inside an editor.",
-    "target_audience": "API developers, QA engineers and teams integrating coding agents",
+    "overview": "Postman is an API platform that simplifies the entire API lifecycle, from design to testing to deployment. It is used by developers and API teams to build, test, and collaborate on APIs faster and more accurately.",
+    "target_audience": "Developers, API teams, and software engineers",
     "emails": [
       "accommodations@postman.com",
       "help@postman.com",
@@ -21,33 +21,29 @@
     "leadership": [
       {
         "name": "Abhinav Asthana",
-        "role": "CEO/Co-Founder",
+        "role": "CEO and Co-Founder",
         "linkedin_url": "https://www.linkedin.com/in/abhinavasthana"
       },
       {
         "name": "Ankit Sobti",
-        "role": "Founder",
+        "role": "Co-Founder",
         "linkedin_url": "https://www.linkedin.com/in/ankit-sobti"
       },
       {
         "name": "Abhijit Kane",
-        "role": "Co-founder",
+        "role": "Co-Founder",
         "linkedin_url": null
       }
     ],
     "confidence": 0.95,
     "usage": {
-      "model": "qwen3:0.6b",
-      "input_tokens": 1228,
-      "output_tokens": 284,
-      "api_cost_usd": 0
-    },
-    "reviewed_fields": [
-      "overview",
-      "target_audience",
-      "leadership",
-      "confidence"
-    ]
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "input_tokens": 1578,
+      "output_tokens": 961,
+      "api_cost_usd": null,
+      "prior_errors": []
+    }
   },
   {
     "domain": "supabase.com",
@@ -60,8 +56,8 @@
       "https://supabase.com/contact/sales",
       "https://supabase.com/support"
     ],
-    "overview": "Supabase gives each project a Postgres database. Teams can add authentication, storage, real-time updates and serverless functions as their applications grow.",
-    "target_audience": "Developers and product teams building Postgres-backed applications",
+    "overview": "Supabase is an open-source backend platform that offers a Postgres database, authentication, and real-time APIs. It also provides storage, edge functions, and vector embeddings for developers.",
+    "target_audience": "developers building web and mobile applications",
     "emails": [
       "abuse@supabase.com",
       "help-events@supabase.com",
@@ -72,17 +68,13 @@
     "leadership": [],
     "confidence": 0.75,
     "usage": {
-      "model": "qwen3:0.6b",
-      "input_tokens": 1259,
-      "output_tokens": 243,
-      "api_cost_usd": 0
-    },
-    "reviewed_fields": [
-      "overview",
-      "target_audience",
-      "leadership",
-      "confidence"
-    ]
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "input_tokens": 1195,
+      "output_tokens": 790,
+      "api_cost_usd": null,
+      "prior_errors": []
+    }
   },
   {
     "domain": "vapi.ai",
@@ -93,22 +85,18 @@
       "https://vapi.ai/pricing",
       "https://vapi.ai/careers"
     ],
-    "overview": "Vapi helps teams build, deploy and improve AI voice agents. These agents can handle support calls, qualify leads and schedule appointments.",
-    "target_audience": "Developers automating phone workflows for sales and customer support",
+    "overview": "Vapi.ai offers a platform to build, deploy, and improve voice AI agents for businesses. It provides tools for customer support, lead qualification, and appointment scheduling through conversational agents.",
+    "target_audience": "Businesses seeking automated voice support and conversational AI solutions.",
     "emails": [],
     "leadership": [],
     "confidence": 0.55,
     "usage": {
-      "model": "qwen3:0.6b",
-      "input_tokens": 617,
-      "output_tokens": 143,
-      "api_cost_usd": 0
-    },
-    "reviewed_fields": [
-      "overview",
-      "target_audience",
-      "leadership",
-      "confidence"
-    ]
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "input_tokens": 964,
+      "output_tokens": 707,
+      "api_cost_usd": null,
+      "prior_errors": []
+    }
   }
 ]
